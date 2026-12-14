@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 夜序 NIGHT ORDER 核心品牌色彩体系 -->
+    <color name="night_order_bg_deep_ink">#05080D</color>
+    <color name="night_order_surface_elevated">#0B111E</color>
+    <color name="night_order_secondary_aurora_cyan">#9DB4FF</color>
+    <color name="night_order_accent_dark_purple">#6E5BFF</color>
+    <color name="night_order_dawn_warm_orange">#FFB07C</color>
+    <color name="night_order_starlight_white">#EEF2FF</color>
+    <color name="night_order_text_secondary">#94A3B8</color>
+</resources>

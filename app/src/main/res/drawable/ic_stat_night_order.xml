@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Monochrome Notification Bar Icon (Simplified single outer ring + bold N + orbit + star) -->
+    <!-- Outer Celestial Ring -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M 4.93,15.22 A 9.15,9.15 0 1,1 19.28,6.8 L 18.03,7.84 A 7.7,7.7 0 1,0 6.28,14.7 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M 7.63,17.51 A 7.7,7.7 0 0,0 19.49,10.13 L 20.74,9.3 A 9.15,9.15 0 0,1 6.49,18.34 Z" />
+
+    <!-- Bold Center 'N' -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M 8.15,7.74 L 10.34,7.74 L 13.46,11.9 L 12.1,12.83 L 10.34,10.44 L 10.34,13.87 L 8.15,14.81 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M 13.77,6.59 L 15.95,7.74 L 15.95,10.34 L 13.77,11.79 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M 13.98,14.18 L 15.95,12.83 L 15.95,16.26 L 13.87,16.26 Z" />
+
+    <!-- Sweeping Orbit & Star -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M 15.95,6.07 C 18.14,5.03 20.32,4.72 20.94,5.66 C 21.67,6.7 20.32,8.98 17.51,11.38 L 16.68,10.65 C 18.86,8.78 19.9,7.01 19.38,6.28 C 18.97,5.66 17.62,5.66 15.95,6.07 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M 15.54,11.9 C 12.0,14.91 6.9,17.1 4.41,16.37 C 3.68,16.16 3.58,15.33 4.82,13.87 C 2.95,15.54 2.74,16.99 3.99,17.51 C 6.7,18.55 12.52,15.95 16.26,12.62 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M 16.37,10.02 C 16.37,11.06 16.68,11.38 17.72,11.69 C 16.68,12.0 16.37,12.31 16.37,13.35 C 16.37,12.31 16.06,12.0 15.02,11.69 C 16.06,11.38 16.37,11.06 16.37,10.02 Z" />
+</vector>

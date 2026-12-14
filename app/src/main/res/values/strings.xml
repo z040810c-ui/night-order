@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">夜序</string>
+    <string name="a11y_desc">用于识别当前打开的应用与锁机期间保护自身不被强停或卸载，让锁页秒级响应。所有数据仅保留在本地，绝不联网。</string>
+    <string name="device_admin_desc">开启防卸载保护，防止睡前或锁机期间冲动卸载「夜序」；内置紧急恢复通道可随时安全解除。</string>
+</resources>

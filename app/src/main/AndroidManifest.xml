@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- 恢复通道签名级权限：仅本应用可拉起 RecoveryActivity（v4 §8.6） -->
+    <permission
+        android:name="cn.deepseek.rumian.permission.RECOVERY"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="cn.deepseek.rumian.permission.RECOVERY" />
+
+    <application
+        android:name=".core.NightOrderApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true"
+            android:theme="@style/SplashTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <service
+            android:name=".LockService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="bedtime_screen_lock" />
+        </service>
+
+        <activity
+            android:name=".AppPickerActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <activity
+            android:name=".EmergencyUnlockActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@style/AppTheme" />
+
+        <activity
+            android:name=".ManualLockActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:theme="@style/AppTheme" />
+
+        <!-- 系统锁屏伴侣页：锁机且熄屏亮屏时直接顶在 Keyguard 之上显示暗夜指针表盘与白噪音控制 -->
+        <activity
+            android:name=".KeyguardLockActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTop"
+            android:showWhenLocked="true"
+            android:turnScreenOn="false"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@style/AppTheme" />
+
+        <!-- A+ 任务栈锚点：透明无 UI，只保证白名单应用 back 回到锁机任务 -->
+        <activity
+            android:name=".LockBaseActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="cn.deepseek.rumian.lockanchor"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@style/LockAnchorTheme" />
+
+        <service
+            android:name=".A11yService"            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".AlarmReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".PlanAlarmReceiver"
+            android:exported="false" />
+
+        <!-- D5 健康检查闹钟入口：仅本应用 AlarmManager 触发 -->
+        <receiver
+            android:name=".HealthProbeReceiver"
+            android:exported="false" />
+
+        <!-- 独立紧急恢复页：signature 权限，外部无法拉起；不接收参数 -->
+        <activity
+            android:name=".RecoveryActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:permission="cn.deepseek.rumian.permission.RECOVERY"
+            android:theme="@style/AppTheme">
+            <intent-filter>
+                <action android:name="cn.deepseek.rumian.RECOVERY" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- 下拉控制中心快捷磁贴：一键锁机 30 分钟 -->
+        <service
+            android:name=".NightOrderTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_night_order"
+            android:label="夜序锁机"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- 桌面极简凝光小组件 -->
+        <receiver
+            android:name=".NightOrderWidgetProvider"
+            android:exported="true"
+            android:label="夜序 · 入眠守护">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="cn.deepseek.rumian.WIDGET_LOCK_30" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_night_order_info" />
+        </receiver>
+
+        <!-- 可选防卸载保护（设备管理器） -->
+        <receiver
+            android:name=".NightOrderDeviceAdmin"
+            android:description="@string/device_admin_desc"
+            android:exported="true"
+            android:label="夜序防卸载保护"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

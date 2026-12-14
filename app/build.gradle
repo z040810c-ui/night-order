@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'cn.deepseek.rumian'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "cn.deepseek.rumian"
+        minSdk 26
+        targetSdk 35
+        versionCode 43
+        versionName "2.6.1"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    testOptions {
+        unitTests.all {
+            testLogging { events "passed", "skipped", "failed" }
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+dependencies {
+    // OPPO ColorOS 16.1+ View 无缝过渡动画（仅编译期参与，不打入 APK，运行时按需反射兜底）
+    compileOnly 'com.oplus.animation:viewseamless:1.0.0@aar'
+    // D2=A：仅测试依赖，不进入 APK
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test:core:1.6.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="360dp"
+    android:height="800dp"
+    android:viewportWidth="360"
+    android:viewportHeight="800">
+
+    <!-- Deep Ink-Blue (#05080D) Base -->
+    <path
+        android:fillColor="#05080D"
+        android:pathData="M0,0h360v800h-360z" />
+
+    <!-- Subtle Dawn Warm Orange Horizon Glow at Bottom -->
+    <path android:pathData="M0,560h360v240h-360z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="180"
+                android:centerY="800"
+                android:gradientRadius="240">
+                <item android:offset="0.0" android:color="#40FFB07C" />
+                <item android:offset="0.45" android:color="#1A6E5BFF" />
+                <item android:offset="1.0" android:color="#0005080D" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Abstract Sleep Capsule Outline Halo (Aurora Cyan -> Dark Purple -> Dawn Orange) -->
+    <path
+        android:strokeWidth="1.5"
+        android:pathData="M180,140 L180,140 A76,76 0 0,1 256,216 L256,464 A76,76 0 0,1 180,540 L180,540 A76,76 0 0,1 104,464 L104,216 A76,76 0 0,1 180,140 Z">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="180"
+                android:startY="140"
+                android:endX="180"
+                android:endY="540">
+                <item android:offset="0.0" android:color="#B39DB4FF" />
+                <item android:offset="0.55" android:color="#996E5BFF" />
+                <item android:offset="1.0" android:color="#CCFFB07C" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

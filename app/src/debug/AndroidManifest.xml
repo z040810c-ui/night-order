@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- 仅 debug：供 ADB 测试拉起 RecoveryActivity（release 不包含） -->
+        <activity
+            android:name=".RecoveryDebugActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@style/AppTheme" />
+
+        <!-- 仅 debug：阶段 1 步骤 2 的锁定/解锁/对账测试壳 -->
+        <activity
+            android:name=".LockDebugActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:theme="@style/AppTheme" />
+
+        <!-- 仅 debug：广播命令入口（崩溃注入测试不会被重投递） -->
+        <receiver
+            android:name=".DebugCommandReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="cn.deepseek.rumian.DEBUG" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

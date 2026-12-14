@@ -1,0 +1,35 @@
+# 构建与 Gradle 缓存
+.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# IDE 与系统临时文件
+.idea/
+*.iml
+captures/
+.cxx/
+.DS_Store
+Thumbs.db
+
+# 密钥与环境凭据
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env
+.env.*
+
+# 根目录调试产物与内部验收记录（含本地路径）
+/*.log
+/*.png
+/*.jpg
+/*.xml
+/*.txt
+/*.ps1
+/docs/

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Night Order (夜序) - Preserved Orbit N Geometry with Updated Brand Color System -->
+    <!-- Safe-zone calibrated within central 66x66dp (x: 22..86, y: 22..86) -->
+
+    <!-- 1. Outer Aurora Cyan Eclipse Ring (#9DB4FF) - Upper & Lower Segments -->
+    <path
+        android:fillColor="#9DB4FF"
+        android:pathData="M 30.61,64.66 A 30.27,30.27 0 1,1 78.08,36.8 L 75.33,39.21 A 26.83,26.83 0 1,0 33.7,63.63 Z" />
+    <path
+        android:fillColor="#9DB4FF"
+        android:pathData="M 38.86,72.92 A 26.83,26.83 0 0,0 79.8,47.12 L 82.9,45.06 A 30.27,30.27 0 0,1 35.77,74.98 Z" />
+
+    <!-- 2. Inner Accent Dark Purple Eclipse Ring (#6E5BFF) - Upper & Lower Segments -->
+    <path
+        android:fillColor="#6E5BFF"
+        android:pathData="M 36.11,42.99 A 25.11,25.11 0 0,1 74.3,40.58 L 71.54,42.99 A 22.02,22.02 0 0,0 38.52,44.71 Z" />
+    <path
+        android:fillColor="#6E5BFF"
+        android:pathData="M 74.64,50.9 A 22.02,22.02 0 0,1 44.02,72.23 L 41.27,73.95 A 25.11,25.11 0 0,0 78.08,48.5 Z" />
+
+    <!-- 3. Monolithic Center 'N' (#EEF2FF) Split Cleanly Around Orbital Channel -->
+    <path
+        android:fillColor="#EEF2FF"
+        android:pathData="M 41.62,40.24 L 48.15,40.24 L 58.82,54.34 L 55.03,56.75 L 48.15,48.15 L 48.15,60.54 L 41.62,63.29 Z" />
+    <path
+        android:fillColor="#EEF2FF"
+        android:pathData="M 60.19,36.11 L 66.73,39.9 L 66.73,48.84 L 60.19,53.66 Z" />
+    <path
+        android:fillColor="#EEF2FF"
+        android:pathData="M 60.88,60.88 L 66.73,56.75 L 66.73,67.76 L 60.54,67.76 L 57.44,63.63 Z" />
+
+    <!-- 4. 30-Degree Sweeping Orbital Trajectory (#9DB4FF) -->
+    <path
+        android:fillColor="#9DB4FF"
+        android:pathData="M 67.07,34.39 C 74.3,30.95 81.52,29.92 83.58,33.02 C 85.99,36.46 81.52,44.02 72.23,51.94 L 69.82,49.87 C 76.7,43.34 80.14,37.49 78.42,35.08 C 77.05,33.02 72.58,33.02 67.07,34.39 Z" />
+    <path
+        android:fillColor="#9DB4FF"
+        android:pathData="M 66.04,53.66 C 54.0,63.63 37.14,70.86 28.89,68.45 C 26.48,67.76 26.14,65.01 30.26,60.19 C 24.07,65.7 23.38,70.51 27.51,72.23 C 36.46,75.67 55.72,67.07 68.1,56.06 Z" />
+
+    <!-- 5. Golden-Ratio Four-Point Star Node in Dawn Warm Orange (#FFB07C) -->
+    <path
+        android:fillColor="#FFB07C"
+        android:pathData="M 68.45,48.5 C 68.45,51.25 69.14,52.28 71.89,52.97 C 69.14,53.66 68.45,54.69 68.45,57.44 C 68.45,54.69 67.76,53.66 65.01,52.97 C 67.76,52.28 68.45,51.25 68.45,48.5 Z" />
+</vector>
